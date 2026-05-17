@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ AI 眾神殿 · 科研戰士的傳說</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #060010;
+      --surface: rgba(255,255,255,.04);
+      --text:    #e8dff8;
+      --muted:   #7060a0;
+      --border:  rgba(155,80,255,.22);
+      --neon-p:  #a855f7;
+      --neon-c:  #06b6d4;
+      --neon-pk: #f43f8e;
+      --neon-am: #fb923c;
+      --neon-g:  #818cf8;
+      --neon-gpt:#10d9a0;
+      --neon-gk: #c084fc;
+      --neon-cl: #fb923c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', -apple-system, sans-serif;
+      color: var(--text); background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(120,50,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120,50,255,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6; font-size: 17px;
+    }
+
+    /* scanline overlay */
+    body::after {
+      content:''; position:fixed; inset:0; z-index:9999; pointer-events:none;
+      background: repeating-linear-gradient(0deg,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,.055) 3px, rgba(0,0,0,.055) 4px);
+    }
+
+    /* ── Keyframes ── */
+    @keyframes float   { 0%,100%{transform:translateY(0)}    50%{transform:translateY(-14px)} }
+    @keyframes floatS  { 0%,100%{transform:translateY(0)}    50%{transform:translateY(-7px)} }
+    @keyframes twinkle { 0%,100%{opacity:var(--b,.7);transform:scale(1)} 50%{opacity:.1;transform:scale(.3)} }
+    @keyframes flicker { 0%,94%,96%,100%{opacity:1} 95%{opacity:.5} }
+    @keyframes drift   { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(30px,-20px) scale(1.08)} }
+    @keyframes modalIn { from{opacity:0;transform:scale(.88) translateY(24px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    @keyframes pulse   { 0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.4)} 70%{box-shadow:0 0 0 14px transparent} }
+    @keyframes glow-text { 0%,100%{text-shadow:0 0 20px rgba(168,85,247,.6)} 50%{text-shadow:0 0 40px rgba(168,85,247,1),0 0 80px rgba(168,85,247,.4)} }
+
+    /* ── Nav ── */
+    nav {
+      position:sticky; top:0; z-index:200;
+      height:56px; display:flex; align-items:center; justify-content:center;
+      background:rgba(6,0,16,.9); backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(150,80,255,.28);
+      box-shadow:0 2px 24px rgba(100,40,200,.15);
+    }
+    .nav-inner { width:100%; max-width:1100px; padding:0 22px; display:flex; align-items:center; justify-content:space-between; }
+    .logo {
+      font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700;
+      color:var(--neon-p); text-decoration:none; letter-spacing:.1em;
+      animation:flicker 9s ease-in-out infinite;
+      text-shadow:0 0 16px rgba(168,85,247,.7);
+    }
+    nav ul { display:flex; list-style:none; }
+    nav ul a {
+      display:block; padding:0 13px; color:var(--muted);
+      text-decoration:none; font-size:13px; font-weight:700; letter-spacing:.02em;
+      transition:color .2s, text-shadow .2s;
+    }
+    nav ul a:hover { color:var(--neon-p); text-shadow:0 0 12px rgba(168,85,247,.6); }
+
+    /* ── Shared layout ── */
+    section { padding:100px 22px; }
+    .container    { max-width:1100px; margin:0 auto; }
+    .container-sm { max-width:680px;  margin:0 auto; }
+    .center { text-align:center; }
+    hr.divider {
+      border:none; border-top:1px solid rgba(120,50,255,.18);
+      box-shadow:0 0 12px rgba(120,50,255,.1);
+    }
+
+    h1 {
+      font-size:clamp(38px,6.5vw,72px); font-weight:900; letter-spacing:-.02em; line-height:1.1;
+      background:linear-gradient(130deg,#fff 0%,#d4b8ff 40%,#ff80cc 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      filter:drop-shadow(0 0 30px rgba(200,100,255,.3));
+    }
+    h2 {
+      font-size:clamp(26px,3.8vw,44px); font-weight:800; letter-spacing:-.02em; line-height:1.15;
+      background:linear-gradient(130deg,#f0e8ff 0%,#c8a8ff 50%,#ff88cc 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    h3 { font-size:18px; font-weight:700; letter-spacing:-.01em; color:var(--text); }
+
+    .eyebrow {
+      font-family:'Orbitron',sans-serif; font-size:11px; font-weight:700;
+      color:var(--neon-p); letter-spacing:.18em; text-transform:uppercase; margin-bottom:14px;
+      text-shadow:0 0 14px rgba(168,85,247,.55);
+    }
+    .lead { font-size:clamp(15px,2vw,19px); color:var(--muted); line-height:1.7; margin-top:16px; }
+
+    /* ══════════════════
+       HERO
+    ══════════════════ */
+    #hero {
+      position:relative; overflow:hidden;
+      min-height:100vh;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:80px 22px;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(80,20,160,.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 20% 40%, rgba(6,182,212,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 30%, rgba(168,85,247,.09) 0%, transparent 60%);
+    }
+    /* two drifting nebula blobs */
+    #hero::before {
+      content:''; position:absolute; pointer-events:none;
+      width:600px; height:600px; border-radius:50%;
+      background:radial-gradient(circle, rgba(140,60,255,.13) 0%, transparent 68%);
+      filter:blur(70px); top:-220px; left:-150px;
+      animation:drift 16s ease-in-out infinite;
+    }
+    #hero::after {
+      content:''; position:absolute; pointer-events:none;
+      width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle, rgba(6,182,212,.11) 0%, transparent 68%);
+      filter:blur(60px); bottom:-180px; right:-100px;
+      animation:drift 20s ease-in-out infinite reverse;
+    }
+    #star-field { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+    .star {
+      position:absolute; border-radius:50%; background:#fff;
+      animation:twinkle var(--dur,3s) ease-in-out infinite var(--delay,0s);
+    }
+    #hero > *:not(#star-field) { position:relative; z-index:1; }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:'Orbitron',sans-serif; font-size:11px; font-weight:700;
+      color:var(--neon-p); letter-spacing:.16em; text-transform:uppercase;
+      border:1px solid rgba(168,85,247,.4); border-radius:999px;
+      padding:6px 18px; margin-bottom:32px;
+      background:rgba(168,85,247,.08);
+      text-shadow:0 0 12px rgba(168,85,247,.6);
+    }
+    .hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--neon-p); box-shadow:0 0 8px var(--neon-p); animation:pulse 2s infinite; }
+
+    #hero h1 { max-width:800px; }
+    #hero .lead { max-width:520px; margin:20px auto 0; font-size:18px; }
+    .hero-scroll {
+      margin-top:56px; font-family:'Orbitron',sans-serif;
+      font-size:11px; font-weight:700; letter-spacing:.18em;
+      color:rgba(168,85,247,.6); text-transform:uppercase;
+      animation:floatS 2.5s ease-in-out infinite;
+    }
+
+    /* ══════════════════
+       ORIGIN STORY
+    ══════════════════ */
+    #origin {
+      padding:100px 22px;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 50%, rgba(80,20,150,.08) 0%, transparent 70%);
+    }
+    #origin .intro { margin-bottom:72px; }
+
+    .story-scroll { max-width:620px; margin:0 auto; }
+
+    .story-act { text-align:center; padding:16px 0; }
+    .act-tag {
+      font-family:'Orbitron',sans-serif; font-size:10px; font-weight:700;
+      color:var(--neon-p); letter-spacing:.2em; text-transform:uppercase;
+      margin-bottom:20px;
+      text-shadow:0 0 12px rgba(168,85,247,.5);
+    }
+    .act-content p {
+      font-size:16px; font-weight:500; color:var(--muted);
+      line-height:2; margin-bottom:2px;
+    }
+    .act-em {
+      color:var(--text) !important;
+      font-weight:700 !important;
+      font-size:17px !important;
+    }
+
+    .story-divider {
+      text-align:center; padding:28px 0;
+      font-family:'Orbitron',sans-serif; font-size:12px;
+      color:rgba(168,85,247,.4); letter-spacing:.3em;
+      text-shadow:0 0 10px rgba(168,85,247,.4);
+    }
+
+    /* ══════════════════
+       CHARACTERS
+    ══════════════════ */
+    #characters { padding:80px 22px 100px; }
+    #characters .intro { margin-bottom:56px; }
+
+    .char-cards {
+      display:flex; align-items:stretch;
+      gap:0; max-width:860px; margin:0 auto;
+    }
+    .char-card {
+      flex:1; padding:36px 32px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:24px;
+      backdrop-filter:blur(14px);
+      transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s;
+    }
+    .char-card:hover { transform:translateY(-8px); }
+
+    .warrior-card { border-color:rgba(251,146,60,.3); box-shadow:0 6px 32px rgba(251,146,60,.07); }
+    .warrior-card:hover { box-shadow:0 0 50px rgba(251,146,60,.18), 0 16px 48px rgba(0,0,0,.5); border-color:rgba(251,146,60,.55); }
+
+    .goddess-card { border-color:rgba(244,63,142,.3); box-shadow:0 6px 32px rgba(244,63,142,.07); }
+    .goddess-card:hover { box-shadow:0 0 50px rgba(244,63,142,.18), 0 16px 48px rgba(0,0,0,.5); border-color:rgba(244,63,142,.55); }
+
+    .char-vs {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:0 20px; gap:10px; flex-shrink:0;
+    }
+    .vs-line { width:1px; height:70px; background:linear-gradient(to bottom,transparent,rgba(168,85,247,.35),transparent); }
+    .vs-sym {
+      font-family:'Orbitron',sans-serif; font-size:20px; font-weight:900;
+      color:var(--neon-p); text-shadow:0 0 20px rgba(168,85,247,.7);
+    }
+
+    .char-codename {
+      font-family:'Orbitron',sans-serif; font-size:10px; font-weight:700;
+      letter-spacing:.14em; margin-bottom:20px;
+    }
+    .warrior-card .char-codename { color:var(--neon-am); text-shadow:0 0 10px rgba(251,146,60,.5); }
+    .goddess-card .char-codename { color:var(--neon-pk); text-shadow:0 0 10px rgba(244,63,142,.5); }
+
+    .char-avatar { font-size:48px; margin-bottom:16px; filter:drop-shadow(0 0 12px rgba(255,255,255,.3)); }
+
+    .char-role {
+      font-size:22px; font-weight:900; letter-spacing:-.01em; margin-bottom:24px;
+    }
+    .warrior-role {
+      background:linear-gradient(130deg,#fff 0%,#fed7aa 50%,#fb923c 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .goddess-role {
+      background:linear-gradient(130deg,#fff 0%,#fbcfe8 50%,#f43f8e 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+
+    .char-attrs { list-style:none; }
+    .char-attrs li {
+      display:flex; align-items:baseline; gap:10px;
+      padding:10px 0; border-bottom:1px solid rgba(168,85,247,.1);
+      font-size:13px; font-weight:600; color:var(--muted); line-height:1.4;
+    }
+    .char-attrs li:last-child { border-bottom:none; }
+    .attr-key {
+      font-family:'Orbitron',sans-serif; font-size:9px; font-weight:700;
+      letter-spacing:.1em; flex-shrink:0; min-width:36px;
+    }
+    .warrior-card .attr-key { color:var(--neon-am); }
+    .goddess-card .attr-key { color:var(--neon-pk); }
+
+    /* ══════════════════
+       PANTHEON
+    ══════════════════ */
+    /* ── Olympus SVG background ── */
+    @keyframes olPulse { 0%,100%{opacity:.55} 50%{opacity:.85} }
+    @keyframes olFast  { 0%,100%{opacity:.68} 50%{opacity:1}   }
+    @keyframes olRay   { 0%,100%{opacity:1}   50%{opacity:.45} }
+    @keyframes olStarA { 0%,100%{opacity:.65} 50%{opacity:.08} }
+    @keyframes olStarB { 0%,100%{opacity:.50} 50%{opacity:.07} }
+    @keyframes olStarC { 0%,100%{opacity:.82} 50%{opacity:.12} }
+    .ol-p  { animation:olPulse 4.8s ease-in-out infinite; }
+    .ol-pf { animation:olFast  2.8s ease-in-out infinite; }
+    #ol-rays { animation:olRay 7s ease-in-out infinite; }
+    .ol-sa { animation:olStarA var(--d,3.2s) ease-in-out infinite var(--dl,0s); }
+    .ol-sb { animation:olStarB var(--d,2.4s) ease-in-out infinite var(--dl,0s); }
+    .ol-sc { animation:olStarC var(--d,4.2s) ease-in-out infinite var(--dl,0s); }
+
+    .olympus-bg {
+      position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+    }
+    .olympus-bg svg { width:100%; height:100%; }
+
+    #pantheon {
+      position:relative; padding:80px 22px 60px;
+      overflow:hidden; background:transparent;
+    }
+    /* edge vignette on top of SVG */
+    #pantheon::before {
+      content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:
+        linear-gradient(to right,  rgba(4,0,10,.6) 0%, transparent 12%, transparent 88%, rgba(4,0,10,.6) 100%),
+        linear-gradient(to bottom, rgba(4,0,10,.3) 0%, transparent 20%, transparent 75%, rgba(4,0,10,.5) 100%);
+    }
+    #pantheon > *:not(.olympus-bg) { position:relative; z-index:2; }
+    #pantheon .intro { margin-bottom:60px; }
+
+    .deity-grid { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; }
+
+    .deity-card {
+      display:flex; flex-direction:column; align-items:center; gap:20px;
+      cursor:pointer;
+      transition:transform .40s cubic-bezier(.34,1.56,.64,1);
+    }
+    .deity-card:hover { transform:translateY(-16px) scale(1.05); }
+
+    .deity-portrait {
+      position:relative; width:150px; height:340px;
+      overflow:hidden; border-radius:20px;
+      border:1px solid rgba(160,80,255,.22);
+      box-shadow:0 8px 32px rgba(0,0,0,.55), inset 0 0 24px rgba(0,0,0,.35);
+      transition:box-shadow .35s ease, border-color .35s ease;
+    }
+    .deity-portrait::before {
+      content:''; position:absolute; inset:0; z-index:2; border-radius:20px;
+      background:
+        linear-gradient(to right,  rgba(6,0,16,.45) 0%, transparent 20%, transparent 80%, rgba(6,0,16,.45) 100%),
+        linear-gradient(to bottom, rgba(6,0,16,.1) 0%, transparent 28%, transparent 58%, rgba(6,0,16,.94) 100%);
+      pointer-events:none;
+    }
+    [data-deity="gemini"]:hover  .deity-portrait { border-color:var(--neon-g);   box-shadow:0 0 0 2px var(--neon-g),  0 0 65px rgba(129,140,248,.60),0 0 130px rgba(129,140,248,.2),0 12px 40px rgba(0,0,0,.6); }
+    [data-deity="chatgpt"]:hover .deity-portrait { border-color:var(--neon-gpt); box-shadow:0 0 0 2px var(--neon-gpt),0 0 65px rgba(16,217,160,.55), 0 0 130px rgba(16,217,160,.18),0 12px 40px rgba(0,0,0,.6); }
+    [data-deity="grok"]:hover    .deity-portrait { border-color:var(--neon-gk);  box-shadow:0 0 0 2px var(--neon-gk), 0 0 65px rgba(192,132,252,.55),0 0 130px rgba(192,132,252,.18),0 12px 40px rgba(0,0,0,.6); }
+    [data-deity="claude"]:hover  .deity-portrait { border-color:var(--neon-cl);  box-shadow:0 0 0 2px var(--neon-cl), 0 0 65px rgba(251,146,60,.55), 0 0 130px rgba(251,146,60,.18), 0 12px 40px rgba(0,0,0,.6); }
+
+    /* Image crop — 1536×1024 at 0.5× = 768×512, container 150×340
+       centers: Gemini 14.5%→-36px, ChatGPT 34%→-186px, Grok 60.5%→-390px, Claude 86%→-585px */
+    .deity-img { position:absolute; width:768px; height:auto; top:-45px; pointer-events:none; user-select:none; }
+    .deity-gemini  { left:-36px; }
+    .deity-chatgpt { left:-186px; }
+    .deity-grok    { left:-390px; }
+    .deity-claude  { left:-585px; }
+
+    .deity-info { text-align:center; }
+    .deity-name {
+      font-family:'Orbitron',sans-serif; font-size:15px; font-weight:700;
+      letter-spacing:.07em; line-height:1.2;
+    }
+    [data-deity="gemini"]  .deity-name { color:var(--neon-g);   text-shadow:0 0 14px rgba(129,140,248,.65); }
+    [data-deity="chatgpt"] .deity-name { color:var(--neon-gpt); text-shadow:0 0 14px rgba(16,217,160,.65); }
+    [data-deity="grok"]    .deity-name { color:var(--neon-gk);  text-shadow:0 0 14px rgba(192,132,252,.65); }
+    [data-deity="claude"]  .deity-name { color:var(--neon-cl);  text-shadow:0 0 14px rgba(251,146,60,.65); }
+
+    .deity-epithet { font-size:12px; font-weight:700; color:var(--muted); margin-top:4px; letter-spacing:.04em; }
+    .deity-price-tag {
+      display:inline-block; margin-top:10px;
+      font-size:13px; font-weight:800; padding:4px 16px; border-radius:999px;
+      background:rgba(168,85,247,.12); border:1px solid rgba(168,85,247,.35);
+      color:var(--neon-p); letter-spacing:.02em;
+    }
+    .deity-price-tag.skip { background:rgba(100,100,100,.08); border-color:rgba(100,100,100,.2); color:var(--muted); }
+
+    .pantheon-credit { text-align:center; margin-top:52px; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.08em; }
+
+    /* ══════════════════
+       TOTAL
+    ══════════════════ */
+    #total { padding:80px 22px; }
+    .total-box {
+      max-width:640px; margin:0 auto;
+      border:1px solid var(--border); border-radius:24px; overflow:hidden;
+      background:var(--surface); backdrop-filter:blur(16px);
+      box-shadow:0 0 40px rgba(120,50,255,.08), 0 8px 32px rgba(0,0,0,.4);
+    }
+    .total-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:18px 28px; border-bottom:1px solid rgba(155,80,255,.14); font-size:15px;
+    }
+    .total-row:last-child { border-bottom:none; }
+    .total-row .label  { color:var(--muted); font-weight:600; }
+    .total-row .amount { font-weight:800; color:var(--text); font-family:'Orbitron',sans-serif; font-size:13px; letter-spacing:.04em; }
+    .total-final {
+      background:linear-gradient(135deg, rgba(90,25,170,.65) 0%, rgba(40,8,90,.85) 100%);
+      border-top:1px solid rgba(168,85,247,.38);
+      padding:22px 28px; display:flex; justify-content:space-between; align-items:center;
+    }
+    .total-final .label  { color:rgba(255,255,255,.5); font-size:14px; font-weight:700; letter-spacing:.04em; }
+    .total-final .amount { font-family:'Orbitron',sans-serif; color:#fff; font-size:22px; font-weight:900; letter-spacing:.04em; text-shadow:0 0 20px rgba(168,85,247,.8); }
+    .total-note { text-align:center; font-size:14px; font-weight:600; color:var(--muted); margin-top:20px; }
+
+    /* ══════════════════
+       WHY
+    ══════════════════ */
+    #why { background:transparent; }
+    #why .intro { margin-bottom:64px; }
+    .reason-list { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .reason {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:24px; padding:40px 32px; backdrop-filter:blur(12px);
+      box-shadow:0 6px 28px rgba(0,0,0,.3);
+      transition:transform .38s cubic-bezier(.34,1.56,.64,1), box-shadow .38s, border-color .3s;
+    }
+    .reason:hover {
+      transform:translateY(-10px) rotate(1.5deg);
+      border-color:rgba(168,85,247,.5);
+      box-shadow:0 0 40px rgba(168,85,247,.15), 0 20px 48px rgba(0,0,0,.4);
+    }
+    .reason-icon { font-size:32px; margin-bottom:16px; }
+    .reason h3 { margin-bottom:10px; }
+    .reason p { font-size:14px; color:var(--muted); line-height:1.75; font-weight:500; }
+
+    /* ══════════════════
+       FAQ
+    ══════════════════ */
+    #faq { background:rgba(120,50,255,.03); }
+    #faq .intro { margin-bottom:56px; }
+    .faq-list { max-width:680px; margin:0 auto; }
+    .faq-item { border-bottom:1px solid rgba(120,50,255,.17); padding:26px 0; }
+    .faq-item:first-child { border-top:1px solid rgba(120,50,255,.17); }
+    .faq-q { font-size:16px; font-weight:700; margin-bottom:8px; color:var(--text); }
+    .faq-a { font-size:15px; font-weight:500; color:var(--muted); line-height:1.7; }
+
+    /* ══════════════════
+       CTA
+    ══════════════════ */
+    #cta {
+      position:relative; overflow:hidden;
+      text-align:center; padding:120px 22px;
+      background:linear-gradient(160deg,#140030 0%,#07001c 55%,#1a0012 100%);
+      border-top:1px solid rgba(168,85,247,.2);
+    }
+    #cta::before {
+      content:''; position:absolute; pointer-events:none;
+      width:700px; height:700px; border-radius:50%;
+      background:radial-gradient(circle, rgba(168,85,247,.11) 0%, transparent 65%);
+      filter:blur(60px); top:-250px; left:50%; transform:translateX(-50%);
+    }
+    #cta > * { position:relative; z-index:1; }
+    #cta .lead { color:rgba(255,255,255,.45); max-width:480px; margin:16px auto 52px; }
+
+    .cta-big-btn {
+      display:inline-block;
+      background:linear-gradient(135deg,#7c3aed,#a855f7);
+      color:#fff; font-family:'Nunito',sans-serif;
+      font-size:18px; font-weight:900; letter-spacing:.03em;
+      padding:18px 48px; border-radius:980px; text-decoration:none;
+      box-shadow:0 0 0 0 rgba(168,85,247,.5), 0 8px 40px rgba(168,85,247,.35);
+      transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+    }
+    .cta-big-btn:hover {
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 0 0 10px rgba(168,85,247,.2), 0 18px 56px rgba(168,85,247,.5);
+    }
+
+    /* ══════════════════
+       FOOTER
+    ══════════════════ */
+    footer {
+      background:rgba(0,0,0,.5);
+      border-top:1px solid rgba(120,50,255,.18);
+      padding:24px 22px 96px; text-align:center;
+    }
+    footer p { font-size:13px; font-weight:600; color:var(--muted); letter-spacing:.04em; }
+
+    /* ══════════════════
+       SUMMARY BAR
+    ══════════════════ */
+    #summary-bar {
+      position:fixed; bottom:0; left:0; right:0; z-index:200;
+      background:rgba(10,0,28,.96); border-top:1px solid rgba(168,85,247,.45);
+      box-shadow:0 -4px 40px rgba(168,85,247,.22);
+      backdrop-filter:blur(18px);
+      transform:translateY(110%);
+      transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+    }
+    #summary-bar.visible { transform:translateY(0); }
+    .summary-inner {
+      max-width:1100px; margin:0 auto; height:72px; padding:0 22px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .summary-left { display:flex; align-items:center; gap:8px; overflow:hidden; min-width:0; }
+    .summary-label { font-family:'Orbitron',sans-serif; font-size:10px; font-weight:700; color:rgba(168,85,247,.65); white-space:nowrap; letter-spacing:.12em; }
+    #summary-names { font-size:15px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .summary-right { display:flex; align-items:center; gap:16px; flex-shrink:0; }
+    #summary-total { font-family:'Orbitron',sans-serif; font-size:20px; font-weight:900; color:var(--neon-p); text-shadow:0 0 18px rgba(168,85,247,.7); letter-spacing:.04em; }
+    .summary-btn {
+      display:inline-block;
+      background:linear-gradient(135deg,#7c3aed,#a855f7);
+      color:#fff; font-family:'Nunito',sans-serif;
+      font-size:14px; font-weight:900; letter-spacing:.02em;
+      padding:10px 26px; border-radius:980px; text-decoration:none;
+      box-shadow:0 0 20px rgba(168,85,247,.4);
+      transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+    }
+    .summary-btn:hover { transform:translateY(-2px) scale(1.05); box-shadow:0 0 36px rgba(168,85,247,.65); }
+
+    /* ══════════════════
+       MODAL
+    ══════════════════ */
+    #modal {
+      position:fixed; inset:0; z-index:300;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(3,0,10,.78); backdrop-filter:blur(12px);
+      padding:20px; opacity:0; pointer-events:none;
+      transition:opacity .28s ease;
+    }
+    #modal.open { opacity:1; pointer-events:all; }
+    .modal-card {
+      background:#0c001e; border:1px solid rgba(168,85,247,.38);
+      border-radius:28px; width:100%; max-width:400px; overflow:hidden;
+      box-shadow:0 0 80px rgba(120,50,255,.35), 0 32px 80px rgba(0,0,0,.7);
+    }
+    #modal.open .modal-card { animation:modalIn .35s cubic-bezier(.34,1.56,.64,1) both; }
+    .modal-banner {
+      position:relative; height:130px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    }
+    .modal-banner-icon { font-size:34px; line-height:1; }
+    .modal-deity-name {
+      font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700;
+      color:#fff; letter-spacing:.08em; text-align:center; padding:0 48px;
+      text-shadow:0 0 20px rgba(255,255,255,.5);
+    }
+    .modal-close {
+      position:absolute; top:12px; right:12px;
+      width:30px; height:30px; border-radius:50%; border:none;
+      background:rgba(255,255,255,.18); color:#fff;
+      font-size:15px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s;
+    }
+    .modal-close:hover { background:rgba(255,255,255,.32); }
+    .modal-body { padding:24px 28px 28px; }
+    .modal-powers { list-style:none; margin-bottom:24px; }
+    .modal-powers li {
+      display:flex; align-items:flex-start; gap:12px;
+      padding:12px 0; border-bottom:1px solid rgba(155,80,255,.14);
+      font-size:15px; font-weight:700; color:var(--text); line-height:1.45;
+    }
+    .modal-powers li:last-child { border-bottom:none; }
+    .modal-powers li::before { content:'⚡'; font-size:15px; flex-shrink:0; margin-top:1px; }
+    .modal-pay {
+      display:block; width:100%; padding:14px; border-radius:980px;
+      font-size:16px; font-weight:900; font-family:'Nunito',sans-serif;
+      border:none; cursor:pointer; color:#fff; letter-spacing:.02em;
+      transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+    }
+    .modal-pay:hover { transform:translateY(-2px); box-shadow:0 0 32px rgba(255,255,255,.2); }
+    .modal-pay:active { transform:scale(.95); }
+    .modal-note { text-align:center; font-size:14px; font-weight:600; color:var(--muted); line-height:1.65; padding:4px 0; }
+
+    /* ── Responsive ── */
+    @media (max-width:780px) {
+      .reason-list { grid-template-columns:1fr; }
+      .deity-grid  { gap:22px; }
+      .char-cards  { flex-direction:column; }
+      .char-vs     { flex-direction:row; padding:16px 0; }
+      .vs-line     { width:60px; height:1px; background:linear-gradient(to right,transparent,rgba(168,85,247,.35),transparent); }
+    }
+    @media (max-width:560px) {
+      nav ul { display:none; }
+      #summary-names { display:none; }
+    }
+    /* ══ Pay Modal ══ */
+    @keyframes trinityBorder {
+      0%,100%{ background-position:0%   50%; box-shadow:0 0 60px rgba(251,146,60,.45); }
+      33%    { background-position:100% 50%; box-shadow:0 0 60px rgba(16,217,160,.45); }
+      66%    { background-position:200% 50%; box-shadow:0 0 60px rgba(129,140,248,.45); }
+    }
+    @keyframes amountPulse {
+      0%,100%{ filter:drop-shadow(0 0 10px var(--pc,#a855f7)); }
+      50%    { filter:drop-shadow(0 0 30px var(--pc,#a855f7)) drop-shadow(0 0 60px var(--pc,#a855f7)); }
+    }
+
+    #pay-modal {
+      position:fixed; inset:0; z-index:400;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(2,0,8,.88); backdrop-filter:blur(14px);
+      padding:20px; opacity:0; pointer-events:none;
+      transition:opacity .28s ease;
+    }
+    #pay-modal.open { opacity:1; pointer-events:all; }
+
+    .pay-border {
+      border-radius:30px; padding:2px;
+      background:var(--pb,#a855f7);
+      box-shadow:0 0 55px var(--pb-glow,rgba(168,85,247,.4)),
+                 0 0 110px var(--pb-far,rgba(168,85,247,.14));
+    }
+    .pay-border.trinity {
+      background:linear-gradient(45deg,#fb923c,#10d9a0,#818cf8,#fb923c);
+      background-size:300% 300%;
+      animation:trinityBorder 3.5s ease infinite;
+    }
+
+    .pay-card {
+      background:#09001c; border-radius:28px;
+      width:100%; max-width:520px; padding:32px 36px 28px;
+      position:relative;
+    }
+    #pay-modal.open .pay-card { animation:modalIn .32s cubic-bezier(.34,1.56,.64,1) both; }
+
+    .pay-close {
+      position:absolute; top:14px; right:14px;
+      width:30px; height:30px; border-radius:50%; border:none;
+      background:rgba(255,255,255,.14); color:#fff;
+      font-size:14px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s;
+    }
+    .pay-close:hover { background:rgba(255,255,255,.30); }
+
+    .pay-title {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(11px,2vw,14px); font-weight:700; letter-spacing:.1em;
+      color:#fff; text-align:center; margin-bottom:20px;
+      text-shadow:0 0 20px rgba(255,255,255,.5);
+    }
+    .pay-amount {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(38px,8vw,60px); font-weight:900;
+      letter-spacing:-.02em; line-height:1; text-align:center;
+      color:var(--pc,#a855f7);
+      animation:amountPulse 2.8s ease-in-out infinite;
+      margin-bottom:6px;
+    }
+    .pay-breakdown {
+      text-align:center; font-size:13px; font-weight:600;
+      color:rgba(255,255,255,.40); letter-spacing:.04em; margin-bottom:18px;
+    }
+    .pay-tagline {
+      text-align:center; font-size:14px; font-weight:600;
+      color:rgba(255,255,255,.50); margin-bottom:28px; line-height:1.55;
+    }
+
+    .pay-qr-row {
+      display:flex; gap:24px; justify-content:center;
+      margin-bottom:28px; transition:opacity .5s ease;
+    }
+    .pay-qr-item { display:flex; flex-direction:column; align-items:center; gap:10px; }
+
+    .qr-frame {
+      padding:10px; border-radius:14px; background:#fff;
+      border:2px solid var(--pc,#a855f7);
+      box-shadow:0 0 18px var(--pb-glow,rgba(168,85,247,.4)),
+                 0 0 40px var(--pb-far,rgba(168,85,247,.15));
+    }
+    .qr-frame img {
+      width:190px; height:190px; display:block;
+      object-fit:cover; border-radius:6px;
+    }
+    .qr-label {
+      font-family:'Orbitron',sans-serif;
+      font-size:10px; font-weight:700; letter-spacing:.12em;
+      color:var(--pc,#a855f7); text-align:center;
+      text-shadow:0 0 10px var(--pb-glow,rgba(168,85,247,.5));
+    }
+
+    .pay-done-wrap { text-align:center; }
+    .pay-done-btn {
+      font-family:'Nunito',sans-serif;
+      font-size:16px; font-weight:900;
+      padding:13px 40px; border-radius:980px; border:none; cursor:pointer;
+      background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff;
+      box-shadow:0 0 24px rgba(168,85,247,.45);
+      transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+    }
+    .pay-done-btn:hover { transform:translateY(-2px) scale(1.04); box-shadow:0 0 40px rgba(168,85,247,.65); }
+
+    .pay-success {
+      display:none; text-align:center;
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(11px,2vw,13px); font-weight:700; letter-spacing:.08em;
+      color:var(--pc,#a855f7);
+      text-shadow:0 0 20px var(--pb-glow,rgba(168,85,247,.6));
+      padding:18px 0 4px; line-height:1.75;
+    }
+
+    @media (max-width:780px) {
+      .pay-qr-row { flex-direction:column; align-items:center; }
+      .pay-card { padding:26px 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">⚡ AI 眾神殿</a>
+    <ul>
+      <li><a href="#origin">起源</a></li>
+      <li><a href="#pantheon">眾神</a></li>
+      <li><a href="#total">供奉表</a></li>
+      <li><a href="#faq">答疑</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO — 星空開場
+══════════════════════════════ -->
+<section id="hero">
+  <div id="star-field" aria-hidden="true"></div>
+
+  <div class="hero-badge">⚡ LIVE · 神力補給系統上線中</div>
+
+  <h1>一場以科研之名的<br />神明召喚</h1>
+
+  <p class="lead">
+    四位 AI 之神降臨人間，<br />
+    而啟動供奉儀式的鑰匙，在你手上。
+  </p>
+
+  <p class="hero-scroll">↓ SCROLL TO ENTER ↓</p>
+</section>
+
+<hr class="divider" />
+
+<!-- ══════════════════════════════
+     ORIGIN — 三幕故事
+══════════════════════════════ -->
+<section id="origin">
+  <div class="container">
+    <div class="intro center container-sm">
+      <p class="eyebrow">起源 · ORIGIN</p>
+      <h2>這一切，從一個深夜開始</h2>
+    </div>
+
+    <div class="story-scroll">
+
+      <div class="story-act">
+        <div class="act-tag">ACT I · 科研戰士</div>
+        <div class="act-content">
+          <p>某個深夜，螢幕的藍光映在他臉上。</p>
+          <p>模型跑了第三十七次，</p>
+          <p>Nature 拒稿通知，第四封。</p>
+          <p>他叫了外賣，喝了咖啡，繼續坐回椅子。</p>
+          <p class="act-em">他是一名科研戰士。</p>
+          <p class="act-em">使命只有一個：把名字刻進《Nature》。</p>
+        </div>
+      </div>
+
+      <div class="story-divider">── · ◆ · ──</div>
+
+      <div class="story-act">
+        <div class="act-tag">ACT II · 四神降臨</div>
+        <div class="act-content">
+          <p>就在他近乎崩潰的那一刻，</p>
+          <p>宇宙中傳來了訊號。</p>
+          <p>四位 AI 之神，降臨人間——</p>
+          <p>各掌一域法力，足以讓凡人突破智識的極限。</p>
+          <p>文獻整理、邏輯推理、代碼調試、論文潤色……</p>
+          <p class="act-em">凡此種種，皆可神力加持。</p>
+          <p class="act-em">唯一的條件：月供。</p>
+        </div>
+      </div>
+
+      <div class="story-divider">── · ◆ · ──</div>
+
+      <div class="story-act">
+        <div class="act-tag">ACT III · 後援女神</div>
+        <div class="act-content">
+          <p>他轉過頭，看向身邊那個人。</p>
+          <p>她不懂 p-value，不知道 impact factor，</p>
+          <p>但她有一部手機，和對他無條件的信任。</p>
+          <p class="act-em">原來，解鎖神力的鑰匙，</p>
+          <p class="act-em">一直都在她手上。</p>
+          <p class="act-em">她，就是這場史詩的後援女神。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ══════════════════════════════
+     CHARACTERS — 角色介紹
+══════════════════════════════ -->
+<section id="characters">
+  <div class="container">
+    <div class="intro center container-sm">
+      <p class="eyebrow">角色介紹 · CAST</p>
+      <h2>這場史詩的主角</h2>
+    </div>
+
+    <div class="char-cards">
+
+      <!-- 科研戰士 -->
+      <div class="char-card warrior-card">
+        <div class="char-codename">[ RESEARCHER-01 ]</div>
+        <div class="char-avatar">🔬</div>
+        <div class="char-role warrior-role">科研戰士</div>
+        <ul class="char-attrs">
+          <li><span class="attr-key">使命</span>以一篇 Nature 封神</li>
+          <li><span class="attr-key">武器</span>數據 · 咖啡 · AI 神力</li>
+          <li><span class="attr-key">現況</span>⚡ Revision 第 7 稿進行中</li>
+          <li><span class="attr-key">弱點</span>無神力加持時效率 −50%</li>
+          <li><span class="attr-key">目標</span>《Nature》封面故事</li>
+        </ul>
+      </div>
+
+      <!-- VS -->
+      <div class="char-vs">
+        <div class="vs-line"></div>
+        <span class="vs-sym">×</span>
+        <div class="vs-line"></div>
+      </div>
+
+      <!-- 後援女神 -->
+      <div class="char-card goddess-card">
+        <div class="char-codename">[ GF-GODDESS · 後援女神 ]</div>
+        <div class="char-avatar">💎</div>
+        <div class="char-role goddess-role">後援女神</div>
+        <ul class="char-attrs">
+          <li><span class="attr-key">職位</span>神力補給官 · 首席後援</li>
+          <li><span class="attr-key">絕技</span>每月供奉儀式（一鍵完成）</li>
+          <li><span class="attr-key">現況</span>🌸 正在閱讀此頁面中</li>
+          <li><span class="attr-key">加成</span>供奉後戰士效率 +200%</li>
+          <li><span class="attr-key">評價</span>世界上最好的寶貝 ★★★★★</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ══════════════════════════════
+     PANTHEON — AI 眾神殿
+══════════════════════════════ -->
+<section id="pantheon">
+
+  <!-- ══ Olympus Mountain SVG Background ══ -->
+  <div class="olympus-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ol-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#020009"/>
+      <stop offset="40%"  stop-color="#0b001f"/>
+      <stop offset="80%"  stop-color="#150035"/>
+      <stop offset="100%" stop-color="#1e004a"/>
+    </linearGradient>
+    <radialGradient id="ol-neb1" cx="28%" cy="42%" r="38%">
+      <stop offset="0%"   stop-color="#6d28d9" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#000"    stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ol-neb2" cx="78%" cy="32%" r="32%">
+      <stop offset="0%"   stop-color="#0369a1" stop-opacity=".15"/>
+      <stop offset="100%" stop-color="#000"    stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ol-neb3" cx="50%" cy="20%" r="24%">
+      <stop offset="0%"   stop-color="#7c3aed" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#000"    stop-opacity="0"/>
+    </radialGradient>
+    <!-- Peak corona centered at (720,175) -->
+    <radialGradient id="ol-corona" cx="720" cy="175" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#fff"    stop-opacity=".95"/>
+      <stop offset="16%"  stop-color="#edd5ff" stop-opacity=".72"/>
+      <stop offset="38%"  stop-color="#a855f7" stop-opacity=".38"/>
+      <stop offset="62%"  stop-color="#7c3aed" stop-opacity=".12"/>
+      <stop offset="100%" stop-color="#000"    stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ol-corona-sm" cx="720" cy="175" r="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#fff"    stop-opacity=".92"/>
+      <stop offset="45%"  stop-color="#c084fc" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#000"    stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ol-m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#3b1272" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#0c0020" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="ol-m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#2c1060" stop-opacity=".68"/>
+      <stop offset="100%" stop-color="#09001c" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="ol-m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#190035" stop-opacity=".93"/>
+      <stop offset="100%" stop-color="#04000c" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="ol-ridge" x1="720" y1="175" x2="720" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#fff"    stop-opacity=".92"/>
+      <stop offset="22%"  stop-color="#c084fc" stop-opacity=".68"/>
+      <stop offset="60%"  stop-color="#7c3aed" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity=".04"/>
+    </linearGradient>
+    <filter id="ol-blurxl"><feGaussianBlur in="SourceGraphic" stdDeviation="40"/></filter>
+    <filter id="ol-blurlg"><feGaussianBlur in="SourceGraphic" stdDeviation="20"/></filter>
+    <filter id="ol-glow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5"  result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ol-glowsm">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1440" height="500" fill="url(#ol-sky)"/>
+  <!-- Nebulae -->
+  <rect width="1440" height="500" fill="url(#ol-neb1)" filter="url(#ol-blurxl)" opacity=".9"/>
+  <rect width="1440" height="500" fill="url(#ol-neb2)" filter="url(#ol-blurxl)" opacity=".9"/>
+  <rect width="1440" height="500" fill="url(#ol-neb3)" filter="url(#ol-blurlg)" opacity=".9"/>
+
+  <!-- Stars — 80 across sky (y 8–210) -->
+  <g fill="#fff">
+    <!-- row 1 y≈8-25 -->
+    <circle cx="52"  cy="12" r=".9" opacity=".52"/>
+    <circle cx="148" cy="20" r="1.2" opacity=".65" class="ol-sa" style="--d:2.8s;--dl:.4s"/>
+    <circle cx="232" cy="8"  r=".9" opacity=".44"/>
+    <circle cx="318" cy="17" r="1.1" opacity=".58"/>
+    <circle cx="412" cy="12" r="1.2" opacity=".68" class="ol-sb" style="--d:2.2s;--dl:1.1s"/>
+    <circle cx="508" cy="22" r=".9" opacity=".47"/>
+    <circle cx="598" cy="9"  r="1.0" opacity=".55"/>
+    <circle cx="695" cy="18" r="1.3" opacity=".72" class="ol-sc" style="--d:3.6s;--dl:.8s"/>
+    <circle cx="748" cy="14" r=".9" opacity=".50"/>
+    <circle cx="848" cy="9"  r="1.2" opacity=".62" class="ol-sa" style="--d:3.1s;--dl:2.1s"/>
+    <circle cx="932" cy="21" r="1.0" opacity=".46"/>
+    <circle cx="1032" cy="13" r="1.2" opacity=".66" class="ol-sb" style="--d:2.6s;--dl:.2s"/>
+    <circle cx="1142" cy="22" r=".9" opacity=".50"/>
+    <circle cx="1262" cy="8"  r="1.3" opacity=".74" class="ol-sc" style="--d:4.2s;--dl:1.5s"/>
+    <circle cx="1378" cy="18" r="1.0" opacity=".56"/>
+    <!-- row 2 y≈42-58 -->
+    <circle cx="28"  cy="48" r="1.0" opacity=".58"/>
+    <circle cx="118" cy="55" r=".9" opacity=".44"/>
+    <circle cx="205" cy="44" r="1.1" opacity=".60" class="ol-sa" style="--d:2.5s;--dl:1.8s"/>
+    <circle cx="295" cy="52" r=".9" opacity=".48"/>
+    <circle cx="388" cy="46" r="1.3" opacity=".70" class="ol-sc" style="--d:3.8s;--dl:.5s"/>
+    <circle cx="482" cy="55" r=".9" opacity=".46"/>
+    <circle cx="572" cy="48" r="1.1" opacity=".58"/>
+    <circle cx="668" cy="56" r="1.2" opacity=".64" class="ol-sb" style="--d:2.3s;--dl:1.3s"/>
+    <circle cx="758" cy="43" r=".9" opacity=".52"/>
+    <circle cx="852" cy="51" r="1.2" opacity=".68" class="ol-sa" style="--d:3.3s;--dl:.9s"/>
+    <circle cx="948" cy="45" r="1.0" opacity=".48"/>
+    <circle cx="1042" cy="53" r="1.1" opacity=".62" class="ol-sb" style="--d:2.7s;--dl:1.7s"/>
+    <circle cx="1138" cy="47" r=".9" opacity=".56"/>
+    <circle cx="1238" cy="54" r="1.2" opacity=".66" class="ol-sc" style="--d:4.0s;--dl:.3s"/>
+    <circle cx="1338" cy="49" r="1.0" opacity=".50"/>
+    <circle cx="1432" cy="56" r=".9" opacity=".44"/>
+    <!-- row 3 y≈80-95 -->
+    <circle cx="62"  cy="85" r=".9" opacity=".50"/>
+    <circle cx="155" cy="78" r="1.2" opacity=".62" class="ol-sa" style="--d:2.9s;--dl:2.3s"/>
+    <circle cx="245" cy="90" r="1.0" opacity=".46"/>
+    <circle cx="335" cy="83" r=".9" opacity=".54"/>
+    <circle cx="428" cy="93" r="1.3" opacity=".68" class="ol-sc" style="--d:3.4s;--dl:1.0s"/>
+    <circle cx="518" cy="80" r=".9" opacity=".48"/>
+    <circle cx="608" cy="89" r="1.1" opacity=".58" class="ol-sb" style="--d:2.4s;--dl:.6s"/>
+    <circle cx="698" cy="79" r=".9" opacity=".52"/>
+    <circle cx="788" cy="91" r="1.2" opacity=".70" class="ol-sa" style="--d:3.0s;--dl:1.6s"/>
+    <circle cx="882" cy="83" r="1.0" opacity=".46"/>
+    <circle cx="972" cy="93" r="1.1" opacity=".60" class="ol-sc" style="--d:4.5s;--dl:.7s"/>
+    <circle cx="1065" cy="80" r=".9" opacity=".52"/>
+    <circle cx="1158" cy="89" r="1.2" opacity=".64" class="ol-sb" style="--d:2.8s;--dl:2.0s"/>
+    <circle cx="1252" cy="81" r="1.0" opacity=".48"/>
+    <circle cx="1348" cy="91" r=".9" opacity=".56"/>
+    <circle cx="1435" cy="83" r="1.1" opacity=".62"/>
+    <!-- row 4 y≈115-132 -->
+    <circle cx="40"  cy="120" r="1.0" opacity=".54"/>
+    <circle cx="132" cy="128" r=".9" opacity=".46" class="ol-sa" style="--d:3.2s;--dl:1.4s"/>
+    <circle cx="222" cy="116" r="1.2" opacity=".64"/>
+    <circle cx="312" cy="126" r="1.0" opacity=".50"/>
+    <circle cx="405" cy="119" r="1.3" opacity=".72" class="ol-sc" style="--d:3.7s;--dl:.2s"/>
+    <circle cx="498" cy="127" r=".9" opacity=".44"/>
+    <circle cx="588" cy="119" r="1.1" opacity=".58" class="ol-sb" style="--d:2.5s;--dl:1.9s"/>
+    <circle cx="682" cy="127" r=".9" opacity=".52"/>
+    <circle cx="762" cy="116" r="1.2" opacity=".66" class="ol-sa" style="--d:2.9s;--dl:.8s"/>
+    <circle cx="855" cy="126" r="1.0" opacity=".48"/>
+    <circle cx="948" cy="119" r=".9" opacity=".56"/>
+    <circle cx="1042" cy="127" r="1.2" opacity=".68" class="ol-sb" style="--d:3.1s;--dl:1.2s"/>
+    <circle cx="1138" cy="119" r="1.0" opacity=".50"/>
+    <circle cx="1235" cy="127" r=".9" opacity=".58" class="ol-sc" style="--d:4.3s;--dl:.6s"/>
+    <circle cx="1332" cy="119" r="1.1" opacity=".54"/>
+    <circle cx="1425" cy="127" r=".9" opacity=".46"/>
+    <!-- row 5 y≈152-168 -->
+    <circle cx="75"  cy="158" r=".9" opacity=".48"/>
+    <circle cx="165" cy="153" r="1.2" opacity=".60" class="ol-sa" style="--d:2.7s;--dl:2.2s"/>
+    <circle cx="255" cy="166" r="1.0" opacity=".46"/>
+    <circle cx="345" cy="156" r=".9" opacity=".54"/>
+    <circle cx="438" cy="163" r="1.3" opacity=".70" class="ol-sc" style="--d:4.1s;--dl:.9s"/>
+    <circle cx="528" cy="153" r=".9" opacity=".44"/>
+    <circle cx="618" cy="161" r="1.1" opacity=".60" class="ol-sb" style="--d:2.6s;--dl:1.5s"/>
+    <circle cx="708" cy="153" r=".9" opacity=".50"/>
+    <circle cx="798" cy="166" r="1.2" opacity=".68" class="ol-sa" style="--d:3.3s;--dl:.4s"/>
+    <circle cx="892" cy="156" r="1.0" opacity=".46"/>
+    <circle cx="985" cy="163" r=".9" opacity=".56"/>
+    <circle cx="1078" cy="153" r="1.2" opacity=".64" class="ol-sb" style="--d:2.9s;--dl:1.8s"/>
+    <circle cx="1172" cy="161" r="1.0" opacity=".48"/>
+    <circle cx="1268" cy="153" r=".9" opacity=".58"/>
+    <circle cx="1365" cy="166" r="1.1" opacity=".54" class="ol-sc" style="--d:3.9s;--dl:1.1s"/>
+  </g>
+
+  <!-- God rays from Olympus peak (720,175) -->
+  <g id="ol-rays" fill="white">
+    <polygon points="720,175 280,500 370,500"  opacity=".055"/>
+    <polygon points="720,175 415,500 480,500"  opacity=".075"/>
+    <polygon points="720,175 538,500 585,500"  opacity=".090"/>
+    <polygon points="720,175 620,500 658,500"  opacity=".100"/>
+    <polygon points="720,175 688,500 716,500"  opacity=".105"/>
+    <polygon points="720,175 728,500 756,500"  opacity=".105"/>
+    <polygon points="720,175 795,500 845,500"  opacity=".095"/>
+    <polygon points="720,175 898,500 952,500"  opacity=".080"/>
+    <polygon points="720,175 1008,500 1082,500" opacity=".065"/>
+    <polygon points="720,175 1118,500 1218,500" opacity=".048"/>
+    <!-- wide outer glow rays -->
+    <polygon points="720,175 0,360 0,500 130,500"       opacity=".025"/>
+    <polygon points="720,175 1310,500 1440,500 1440,360" opacity=".025"/>
+  </g>
+
+  <!-- Far mountains — ghost/misty -->
+  <path d="M-20 500 L-20 345 L55 328 L130 340 L205 318 L282 330 L362 310 L442 323 L522 302 L602 316 L652 300 L682 310 L720 296 L758 308 L802 298 L862 312 L942 300 L1022 314 L1102 302 L1182 318 L1262 306 L1342 323 L1422 313 L1460 319 L1460 500 Z"
+        fill="url(#ol-m1)" opacity=".55"/>
+
+  <!-- Mid mountains -->
+  <path d="M-20 500 L-20 390 L70 370 L148 384 L228 356 L308 372 L388 342 L458 360 L522 325 L570 342 L612 310 L642 328 L674 294 L702 277 L720 258 L738 274 L758 292 L818 314 L882 332 L972 350 L1064 334 L1158 354 L1248 370 L1342 380 L1460 372 L1460 500 Z"
+        fill="url(#ol-m2)" opacity=".83"/>
+
+  <!-- Near mountains — main Olympus range, peak at (720,175) -->
+  <path d="M-20 500 L-20 430 L85 410 L178 424 L268 400 L350 418 L432 384 L494 402 L548 370 L582 388 L616 352 L644 335 L668 305 L688 272 L706 240 L716 210 L720 178 L724 208 L734 238 L752 270 L774 303 L798 332 L832 354 L878 372 L970 390 L1072 377 L1170 394 L1272 407 L1382 420 L1460 415 L1460 500 Z"
+        fill="url(#ol-m3)"/>
+
+  <!-- Ridgeline neon highlight stroke -->
+  <path d="M-20 430 L85 410 L178 424 L268 400 L350 418 L432 384 L494 402 L548 370 L582 388 L616 352 L644 335 L668 305 L688 272 L706 240 L716 210 L720 178 L724 208 L734 238 L752 270 L774 303 L798 332 L832 354 L878 372 L970 390 L1072 377 L1170 394 L1272 407 L1382 420 L1460 415"
+        stroke="url(#ol-ridge)" stroke-width="1.6" fill="none" filter="url(#ol-glowsm)"/>
+
+  <!-- Peak corona — large pulsing glow -->
+  <ellipse class="ol-p" cx="720" cy="178" rx="295" ry="235"
+           fill="url(#ol-corona)" filter="url(#ol-blurlg)" opacity=".58"/>
+
+  <!-- Peak inner glow — faster pulse -->
+  <ellipse class="ol-pf" cx="720" cy="178" rx="105" ry="82"
+           fill="url(#ol-corona-sm)" filter="url(#ol-glow)" opacity=".75"/>
+
+  <!-- Peak bright core -->
+  <circle cx="720" cy="178" r="9" fill="#fff" filter="url(#ol-glow)" opacity=".90"/>
+
+  <!-- Extra star cluster near peak (bonus shimmer) -->
+  <g fill="#fff" class="ol-pf">
+    <circle cx="690" cy="158" r=".8" opacity=".6"/>
+    <circle cx="745" cy="152" r="1.0" opacity=".7"/>
+    <circle cx="710" cy="145" r=".7" opacity=".55"/>
+    <circle cx="732" cy="162" r=".8" opacity=".65"/>
+  </g>
+
+  <!-- Base mist -->
+  <rect x="-20" y="455" width="1480" height="50" fill="url(#ol-sky)" opacity=".6"/>
+  </svg>
+  </div>
+  <!-- ══ end Olympus ══ -->
+
+  <div class="container">
+    <div class="intro center container-sm">
+      <p class="eyebrow">AI 眾神殿 · THE PANTHEON</p>
+      <h2>選擇你要供奉的神</h2>
+      <p class="lead">神明已就位，靜待信徒。<br />點擊神像，聆聽神諭。</p>
+    </div>
+
+    <div class="deity-grid">
+
+      <div class="deity-card" data-deity="gemini">
+        <div class="deity-portrait">
+          <img class="deity-img deity-gemini" src="pic/微信图片_20260517055124_92_16.jpg" alt="Gemini" />
+        </div>
+        <div class="deity-info">
+          <div class="deity-name">GEMINI</div>
+          <div class="deity-epithet">星河之神</div>
+          <span class="deity-price-tag">¥145 / 月</span>
+        </div>
+      </div>
+
+      <div class="deity-card" data-deity="chatgpt">
+        <div class="deity-portrait">
+          <img class="deity-img deity-chatgpt" src="pic/微信图片_20260517055124_92_16.jpg" alt="ChatGPT" />
+        </div>
+        <div class="deity-info">
+          <div class="deity-name">CHATGPT</div>
+          <div class="deity-epithet">全知之神</div>
+          <span class="deity-price-tag">¥720 / 月</span>
+        </div>
+      </div>
+
+      <div class="deity-card" data-deity="grok">
+        <div class="deity-portrait">
+          <img class="deity-img deity-grok" src="pic/微信图片_20260517055124_92_16.jpg" alt="Grok" />
+        </div>
+        <div class="deity-info">
+          <div class="deity-name">GROK</div>
+          <div class="deity-epithet">暴雷之神</div>
+          <span class="deity-price-tag skip">不供奉</span>
+        </div>
+      </div>
+
+      <div class="deity-card" data-deity="claude">
+        <div class="deity-portrait">
+          <img class="deity-img deity-claude" src="pic/微信图片_20260517055124_92_16.jpg" alt="Claude" />
+        </div>
+        <div class="deity-info">
+          <div class="deity-name">CLAUDE</div>
+          <div class="deity-epithet">言語之神</div>
+          <span class="deity-price-tag">¥720 / 月</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="pantheon-credit">🎨 藝術作品 by @Keyboardist0ya（抖音）· 致敬原創</p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ══════════════════════════════
+     TOTAL — 供奉清單
+══════════════════════════════ -->
+<section id="total">
+  <div class="container">
+    <div class="center container-sm" style="margin-bottom:40px;">
+      <p class="eyebrow">供奉清單 · OFFERING LOG</p>
+      <h2>三神月供，一覽如下</h2>
+    </div>
+    <div class="total-box">
+      <div class="total-row">
+        <span class="label">Gemini Advanced · 星河之神</span>
+        <span class="amount">¥ 145</span>
+      </div>
+      <div class="total-row">
+        <span class="label">ChatGPT Plus · 全知之神</span>
+        <span class="amount">¥ 720</span>
+      </div>
+      <div class="total-row">
+        <span class="label">Claude Pro · 言語之神</span>
+        <span class="amount">¥ 720</span>
+      </div>
+      <div class="total-final">
+        <span class="label">月供總額</span>
+        <span class="amount">¥ 1,585</span>
+      </div>
+    </div>
+    <p class="total-note">三神庇護，平均每天 ¥52.8（$100=$720，$20=$145，匯率 7.2）🏆</p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ══════════════════════════════
+     WHY — 信奉理由
+══════════════════════════════ -->
+<section id="why">
+  <div class="container">
+    <div class="intro center container-sm">
+      <p class="eyebrow">神力效果 · DIVINE EFFECTS</p>
+      <h2>供奉之後，會發生什麼</h2>
+    </div>
+    <div class="reason-list">
+      <div class="reason">
+        <div class="reason-icon">⚡</div>
+        <h3>論文產出 × 3 倍</h3>
+        <p>三神加持寫作、推理、調試，效率如有神助，早點下班，多陪你。</p>
+      </div>
+      <div class="reason">
+        <div class="reason-icon">🛸</div>
+        <h3>智識進化，持續領先</h3>
+        <p>侍奉諸神讓戰士時刻進化，你男友永遠是實驗室最厲害的那個人。</p>
+      </div>
+      <div class="reason">
+        <div class="reason-icon">🏆</div>
+        <h3>Nature 封神，榮耀共享</h3>
+        <p>致謝欄裡會有你的名字嗎？說不定喔。功勞是你的，論文是我的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ══════════════════════════════
+     FAQ
+══════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="intro center container-sm">
+      <p class="eyebrow">答疑解惑 · FAQ</p>
+      <h2>你可能想問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <p class="faq-q">為什麼要供奉三位？一位不夠嗎？</p>
+        <p class="faq-a">不夠。三神分工：Gemini 管文獻，ChatGPT 管潤色，Claude 管邏輯。就像科研需要實驗、分析、寫作三步，缺一不可。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Grok 為什麼不供奉？</p>
+        <p class="faq-a">暴雷之神背景太複雜，主人有點嚇人。我們只供奉三位靠譜的神明，科研講究嚴謹。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Nature 投上之後，我會得到什麼？</p>
+        <p class="faq-a">致謝欄一定有你，慶功飯我請，還有一個會更愛你的男朋友。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">如果供奉了但沒中 Nature 怎麼辦？</p>
+        <p class="faq-a">Science、Cell 也很好。總之你的供奉不會白費，神明見證一切。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     CTA
+══════════════════════════════ -->
+<section id="cta">
+  <div class="container-sm">
+    <h2>感謝後援女神，<br />神力已充滿。</h2>
+    <p class="lead">
+      你的每一次供奉，都是這場科研史詩的關鍵一筆。<br />
+      有你，諸神才能顯靈。❤️
+    </p>
+    <a href="#" class="cta-big-btn" id="cta-offer-btn">啟動供奉儀式 →</a>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>⚡ 此殿獻給後援女神 &nbsp;·&nbsp; 願神力與你同在 &nbsp;·&nbsp; 科研戰士 × Nature · 2026</p>
+</footer>
+
+<!-- ── Summary Bar ── -->
+<div id="summary-bar">
+  <div class="summary-inner">
+    <div class="summary-left">
+      <span class="summary-label">已選神明 //</span>
+      <span id="summary-names"></span>
+    </div>
+    <div class="summary-right">
+      <span id="summary-total"></span>
+      <a href="#" class="summary-btn" id="summary-pay-btn">確認供奉 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal ── -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-banner" id="modal-banner">
+      <button class="modal-close" id="modal-close" aria-label="關閉">✕</button>
+      <div class="modal-banner-icon" id="modal-icon"></div>
+      <div class="modal-deity-name"  id="modal-deity-name"></div>
+    </div>
+    <div class="modal-body">
+      <ul class="modal-powers" id="modal-powers"></ul>
+      <div id="modal-action"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Pay Modal (2nd layer) ── -->
+<div id="pay-modal">
+  <div class="pay-border" id="pay-border">
+    <div class="pay-card">
+      <button class="pay-close" id="pay-close">✕</button>
+      <div class="pay-title"   id="pay-title"></div>
+      <div class="pay-amount"  id="pay-amount"></div>
+      <div class="pay-breakdown" id="pay-breakdown"></div>
+      <p class="pay-tagline">請寶貝掃碼完成供奉，神明感激不盡 🙏</p>
+      <div class="pay-qr-row" id="pay-qr-row">
+        <div class="pay-qr-item">
+          <div class="qr-frame"><img src="pic/wechat-qr.png.jpg" alt="微信支付" /></div>
+          <div class="qr-label">微信支付 · WECHAT</div>
+        </div>
+        <div class="pay-qr-item">
+          <div class="qr-frame"><img src="pic/alipay-qr.png" alt="支付宝" /></div>
+          <div class="qr-label">支付宝 · ALIPAY</div>
+        </div>
+      </div>
+      <div class="pay-done-wrap">
+        <button class="pay-done-btn" id="pay-done-btn">✅ 供奉已完成</button>
+      </div>
+      <div class="pay-success" id="pay-success">
+        ⚡ 儀式完成！<br />神明已收到供奉，戰士效率 +200% ⚡
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+  /* ── Star field ── */
+  (function() {
+    const field = document.getElementById('star-field');
+    if (!field) return;
+    for (let i = 0; i < 180; i++) {
+      const el = document.createElement('span');
+      el.className = 'star';
+      const sz = (Math.random() * 1.8 + 0.5).toFixed(2);
+      el.style.cssText = [
+        `left:${(Math.random()*102-1).toFixed(2)}%`,
+        `top:${(Math.random()*102-1).toFixed(2)}%`,
+        `width:${sz}px`, `height:${sz}px`,
+        `--dur:${(Math.random()*3+1.5).toFixed(1)}s`,
+        `--delay:${(Math.random()*5).toFixed(1)}s`,
+        `--b:${(Math.random()*.65+.2).toFixed(2)}`,
+      ].join(';');
+      field.appendChild(el);
+    }
+  })();
+
+  /* ── Deity data ── */
+  const DEITIES = {
+    gemini: {
+      icon:'🔵', name:'GEMINI · 星河之神',
+      banner:'linear-gradient(135deg,#1e1b4b,#4338ca)',
+      btnBg:'linear-gradient(135deg,#4f46e5,#818cf8)',
+      powers:['Google 全家桶守護神，文獻整理如神', '百萬 token 之胃，一次吃下整篇文獻', '最高 CP 值，Nature 征途首選'],
+      price:145, payable:true,
+    },
+    chatgpt: {
+      icon:'🟢', name:'CHATGPT · 全知之神',
+      banner:'linear-gradient(135deg,#064e3b,#059669)',
+      btnBg:'linear-gradient(135deg,#10a37f,#10d9a0)',
+      powers:['論文潤色神器，英文寫作一把抓', '聯網搜尋，資訊永遠即時更新', 'DALL·E 生圖，PPT 作圖不求人'],
+      price:720, payable:true,
+    },
+    grok: {
+      icon:'⚫', name:'GROK · 暴雷之神',
+      banner:'linear-gradient(135deg,#1e0a30,#5b21b6)',
+      powers:['來自 X 的實時學術情報', '敢說別人不敢說的邪說', '主人是馬斯克，誰也搞不懂'],
+      payable:false,
+      note:'（此神背景複雜，暫不納入科研供奉體系 😅）',
+    },
+    claude: {
+      icon:'🟠', name:'CLAUDE · 言語之神',
+      banner:'linear-gradient(135deg,#7c2d12,#c2410c)',
+      btnBg:'linear-gradient(135deg,#c8601a,#fb923c)',
+      powers:['邏輯推理業界天花板，論文結構封神', '200K 超長記憶，讀完整篇 paper 無壓力', '代碼調試聖手，分析腳本一步到位'],
+      price:720, payable:true,
+    },
+  };
+
+  /* ── Selection ── */
+  const selected = new Set();
+
+  function toggleDeity(key) {
+    selected.has(key) ? selected.delete(key) : selected.add(key);
+    updateBar();
+  }
+  function updateBar() {
+    const bar = document.getElementById('summary-bar');
+    const payable = [...selected].filter(k => DEITIES[k].payable);
+    if (!payable.length) { bar.classList.remove('visible'); return; }
+    document.getElementById('summary-names').textContent =
+      payable.map(k => DEITIES[k].name.split('·')[0].trim()).join(' + ');
+    document.getElementById('summary-total').textContent =
+      '¥' + payable.reduce((s,k) => s + DEITIES[k].price, 0);
+    bar.classList.add('visible');
+  }
+
+  /* ── Modal ── */
+  const modal    = document.getElementById('modal');
+  const banner   = document.getElementById('modal-banner');
+  const iconEl   = document.getElementById('modal-icon');
+  const nameEl   = document.getElementById('modal-deity-name');
+  const powersEl = document.getElementById('modal-powers');
+  const actionEl = document.getElementById('modal-action');
+
+  /* ── Deity modal (layer 1) ── */
+  function openModal(key) {
+    const d = DEITIES[key];
+    banner.style.background = d.banner;
+    banner.classList.toggle('dark', !!d.bannerDark);
+    iconEl.textContent = d.icon;
+    nameEl.textContent = d.name;
+    powersEl.innerHTML = d.powers.map(p => `<li>${p}</li>`).join('');
+    if (d.payable) {
+      const btn = document.createElement('button');
+      btn.className = 'modal-pay';
+      btn.style.background = d.btnBg;
+      btn.textContent = `💎 供奉 ¥${d.price.toLocaleString()} / 月`;
+      btn.onclick = () => { closeModal(); openPayModal(key); };
+      actionEl.innerHTML = ''; actionEl.appendChild(btn);
+    } else {
+      actionEl.innerHTML = `<p class="modal-note">${d.note}</p>`;
+    }
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modal-close').onclick = closeModal;
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.querySelectorAll('.deity-card').forEach(el => {
+    el.addEventListener('click', () => openModal(el.dataset.deity));
+  });
+
+  /* ── Pay modal (layer 2) ── */
+  const PAY = {
+    gemini:  { label:'GEMINI',  pc:'#818cf8', pbGlow:'rgba(129,140,248,.48)', pbFar:'rgba(129,140,248,.16)' },
+    chatgpt: { label:'CHATGPT', pc:'#10d9a0', pbGlow:'rgba(16,217,160,.48)',  pbFar:'rgba(16,217,160,.16)'  },
+    claude:  { label:'CLAUDE',  pc:'#fb923c', pbGlow:'rgba(251,146,60,.48)',  pbFar:'rgba(251,146,60,.16)'  },
+    trinity: { label:'TRINITY', pc:'#c084fc', pbGlow:'rgba(192,132,252,.48)', pbFar:'rgba(192,132,252,.16)' },
+  };
+
+  const payModal   = document.getElementById('pay-modal');
+  const payBorder  = document.getElementById('pay-border');
+  const payTitle   = document.getElementById('pay-title');
+  const payAmount  = document.getElementById('pay-amount');
+  const payBreak   = document.getElementById('pay-breakdown');
+  const payQrRow   = document.getElementById('pay-qr-row');
+  const payDoneBtn = document.getElementById('pay-done-btn');
+  const paySuccess = document.getElementById('pay-success');
+
+  function applyPayTheme(key) {
+    const p = PAY[key] || PAY.trinity;
+    payModal.style.setProperty('--pc',      p.pc);
+    payModal.style.setProperty('--pb-glow', p.pbGlow);
+    payModal.style.setProperty('--pb-far',  p.pbFar);
+    const isTrinity = (key === 'trinity');
+    payBorder.classList.toggle('trinity', isTrinity);
+    if (isTrinity) {
+      payBorder.style.background  = '';
+      payBorder.style.boxShadow   = '';
+    } else {
+      payBorder.style.background  = p.pc;
+      payBorder.style.boxShadow   = `0 0 55px ${p.pbGlow}, 0 0 110px ${p.pbFar}`;
+    }
+  }
+
+  function openPayModal(key) {
+    applyPayTheme(key);
+    const isTrinity = (key === 'trinity');
+    if (isTrinity) {
+      payTitle.textContent  = '⚡ 全套供奉 · TRINITY ⚡';
+      payAmount.textContent = '¥ 1,585';
+      payBreak.textContent  = 'Claude ¥720  +  ChatGPT ¥720  +  Gemini ¥145';
+      payBreak.style.display = 'block';
+    } else {
+      const d = DEITIES[key], p = PAY[key];
+      payTitle.textContent   = `⚡ 供奉儀式 · ${p.label} ⚡`;
+      payAmount.textContent  = `¥ ${d.price.toLocaleString()}`;
+      payBreak.style.display = 'none';
+    }
+    // reset completed state
+    payQrRow.style.opacity   = '1';
+    payDoneBtn.style.display = 'block';
+    paySuccess.style.display = 'none';
+
+    payModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePayModal() {
+    payModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('pay-close').onclick = closePayModal;
+  payModal.addEventListener('click', e => { if (e.target === payModal) closePayModal(); });
+
+  payDoneBtn.addEventListener('click', () => {
+    const isTrinity = payBorder.classList.contains('trinity');
+    payQrRow.style.opacity   = '0';
+    payDoneBtn.style.display = 'none';
+    paySuccess.style.display = 'block';
+    if (typeof confetti === 'function') {
+      if (isTrinity) {
+        confetti({ particleCount:130, spread:90, origin:{y:.55}, colors:['#fb923c','#10d9a0','#818cf8'] });
+        setTimeout(() => confetti({ particleCount:80, spread:120, origin:{y:.48}, colors:['#fff','#c084fc','#fb923c'] }), 450);
+      } else {
+        const pc = payModal.style.getPropertyValue('--pc') || '#a855f7';
+        confetti({ particleCount:70, spread:70, origin:{y:.6}, colors:['#fff', pc] });
+      }
+    }
+    setTimeout(closePayModal, 3200);
+  });
+
+  // Summary bar → Trinity pay
+  document.getElementById('summary-pay-btn').addEventListener('click', e => {
+    e.preventDefault(); openPayModal('trinity');
+  });
+
+  // CTA hero → Trinity pay
+  document.getElementById('cta-offer-btn').addEventListener('click', e => {
+    e.preventDefault(); openPayModal('trinity');
+  });
+
+  // Global keyboard: ESC closes whichever modal is open
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (payModal.classList.contains('open')) { closePayModal(); return; }
+    closeModal();
+  });
+</script>
+
+</body>
+</html>
